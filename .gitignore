@@ -1,0 +1,7 @@
+# Maven build output
+examples/mywebapp/target/
+
+# Jekyll build output
+_site/
+.jekyll-cache/
+.jekyll-metadata

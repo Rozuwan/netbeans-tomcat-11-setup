@@ -99,6 +99,22 @@
           },
           {
             "@type": "Question",
+            "name": "Why does http://localhost:8080/MyWebApp/hello return 404?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The urlPatterns value in HelloServlet.java must match the URL path. Use @WebServlet(name = \"HelloServlet\", urlPatterns = {\"/hello\"}) for /MyWebApp/hello, then Clean and Build and Run again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do I get UnsupportedClassVersionError or Unsupported major.minor version?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tomcat is running an older JDK than the one used to compile the Servlet. Point NetBeans and Tomcat at JDK 17, then Clean and Build again."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Can I use Tomcat 9 or Tomcat 10 with this guide?",
             "acceptedAnswer": {
               "@type": "Answer",

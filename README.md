@@ -7,6 +7,7 @@
   <img alt="Apache Tomcat 11.0.30" src="https://img.shields.io/badge/Tomcat-11.0.30-F8DC75?style=for-the-badge&logo=apachetomcat&logoColor=black">
   <img alt="Jakarta EE 11" src="https://img.shields.io/badge/Jakarta_EE-11-5A2D7A?style=for-the-badge">
   <img alt="Packaging WAR" src="https://img.shields.io/badge/Packaging-WAR-2E7D32?style=for-the-badge">
+  <a href="https://github.com/Rozuwan/netbeans-tomcat-11-setup/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge"></a>
 </p>
 
 A step-by-step guide for first-time users on Windows: install JDK 17, Apache NetBeans 32, and Apache Tomcat 11, create a Maven Web Application that packages as a WAR, add your first Jakarta EE 11 Servlet, and run it on `http://localhost:8080`.
@@ -17,6 +18,7 @@ A step-by-step guide for first-time users on Windows: install JDK 17, Apache Net
 
 - [What You'll Build](#what-youll-build)
 - [Development Environment](#development-environment)
+- [Apache Tomcat Version Compatibility](#apache-tomcat-version-compatibility)
 - [Installation](#installation)
 - [Configure Apache Tomcat 11](#configure-apache-tomcat-11)
 - [Create a Maven Web Application in NetBeans](#create-a-maven-web-application-in-netbeans)
@@ -25,7 +27,7 @@ A step-by-step guide for first-time users on Windows: install JDK 17, Apache Net
 - [Run the Application](#run-the-application)
 - [Troubleshooting](#troubleshooting)
 - [FAQ](#faq)
-- [Screenshots](#screenshots)
+- [References](#references)
 
 ## What You'll Build
 
@@ -49,6 +51,19 @@ A step-by-step guide for first-time users on Windows: install JDK 17, Apache Net
 | Apache Tomcat | 11.0.30 |
 | Project Type | Maven Web Application |
 | Packaging | WAR |
+
+---
+
+## Apache Tomcat Version Compatibility
+
+| Tomcat Version | Servlet API | Jakarta EE | Package Namespace | Minimum JDK |
+|---|---|---|---|---|
+| Tomcat 9 | Servlet 4.0 | Jakarta EE 8 | `javax.servlet` | Java 8 |
+| Tomcat 10.0 | Servlet 5.0 | Jakarta EE 9 | `jakarta.servlet` | Java 8 |
+| Tomcat 10.1 | Servlet 6.0 | Jakarta EE 10 | `jakarta.servlet` | Java 11 |
+| Tomcat 11 | Servlet 6.1 | Jakarta EE 11 | `jakarta.servlet` | Java 17 |
+
+This guide targets **Tomcat 11** with JDK 17. If you use Tomcat 9 or 10, imports and generated Servlet code may differ.
 
 ---
 
@@ -302,6 +317,23 @@ MyWebApp/
 | Dependencies | External libraries |
 | pom.xml | Maven dependencies and build configuration |
 
+### Reference Files
+
+A complete minimal project matching this guide is in [`examples/mywebapp`](https://github.com/Rozuwan/netbeans-tomcat-11-setup/tree/main/examples/mywebapp):
+
+- [`pom.xml`](https://github.com/Rozuwan/netbeans-tomcat-11-setup/blob/main/examples/mywebapp/pom.xml) — WAR packaging and the `jakarta.servlet-api` dependency
+- [`HelloServlet.java`](https://github.com/Rozuwan/netbeans-tomcat-11-setup/blob/main/examples/mywebapp/src/main/java/com/mycompany/mywebapp/HelloServlet.java) — Servlet mapped to `/hello`
+- [`index.html`](https://github.com/Rozuwan/netbeans-tomcat-11-setup/blob/main/examples/mywebapp/src/main/webapp/index.html) — landing page
+
+Build the example with Maven:
+
+```cmd
+cd examples\mywebapp
+"C:\Program Files\Apache NetBeans\java\maven\bin\mvn.cmd" clean package
+```
+
+The WAR is written to `examples/mywebapp/target/MyWebApp.war`.
+
 ---
 
 ## Create a Servlet in NetBeans (Jakarta EE 11)
@@ -329,8 +361,11 @@ Use:
 
 ```java
 import jakarta.servlet.*;
+import jakarta.servlet.annotation.*;
 import jakarta.servlet.http.*;
 ```
+
+`jakarta.servlet.annotation.*` provides `@WebServlet`.
 
 Do not use:
 
@@ -418,6 +453,10 @@ Servlet HelloServlet at /MyWebApp
 | Wrong Servlet namespace | Use jakarta.servlet with Tomcat 11 |
 | Maven uses the wrong JDK | Check Maven's Java home |
 | WAR file not generated | Run Clean and Build and confirm `<packaging>war</packaging>` in `pom.xml` |
+| `404` on `/MyWebApp/hello` | Check that `urlPatterns` in `@WebServlet` matches the browser URL; Clean and Build and redeploy |
+| `UnsupportedClassVersionError` or `Unsupported major.minor version` | Tomcat is running an older JDK than the compiler; use JDK 17 for both |
+| `cannot find symbol: @WebServlet` | Add the `jakarta.servlet-api` dependency to `pom.xml` |
+| `ClassNotFoundException` | Run Clean and Build; confirm the Servlet is in package `com.mycompany.mywebapp` |
 
 ### Tomcat Logs
 
@@ -451,16 +490,32 @@ Yes. The NetBeans **Web Application** template adds `<packaging>war</packaging>`
 
 Stop the other Tomcat instance (run `shutdown.bat` in its `bin` directory) or change Tomcat's connector port in `conf/server.xml`.
 
+### Why does `http://localhost:8080/MyWebApp/hello` return 404?
+
+The `urlPatterns` value in `HelloServlet.java` must match the URL path. Use `@WebServlet(name = "HelloServlet", urlPatterns = {"/hello"})` for `/MyWebApp/hello`, then Clean and Build and Run again.
+
+### Why do I get `UnsupportedClassVersionError` or `Unsupported major.minor version`?
+
+Tomcat is running an older JDK than the one used to compile the Servlet. Point NetBeans and Tomcat at JDK 17, then Clean and Build again.
+
 ### Can I use Tomcat 9 or Tomcat 10 with this guide?
 
 This guide targets Tomcat 11 and Jakarta EE 11. Tomcat 9 uses the older `javax.servlet` namespace, and Tomcat 10 uses `jakarta.servlet` with an earlier Jakarta EE version, so generated code may differ.
 
 ---
 
-## Screenshots
+## References
 
-All screenshots documenting the installation and configuration process are stored in the [`screenshots` directory](https://github.com/Rozuwan/netbeans-tomcat-11-setup/tree/main/screenshots).
+- [Apache Tomcat 11 Documentation](https://tomcat.apache.org/tomcat-11.0-doc/)
+- [Apache NetBeans Documentation](https://netbeans.apache.org/)
+- [Jakarta Servlet Specification](https://jakarta.ee/specifications/servlet/)
+- [Apache Maven WAR Plugin](https://maven.apache.org/plugins/maven-war-plugin/)
+- [Oracle JDK 17 Documentation](https://docs.oracle.com/en/java/javase/17/)
 
 ---
 
 **Purpose:** A reusable setup guide for Java Web Development using Servlets, JSP, Maven, and Apache Tomcat.
+
+**License:** [MIT](https://github.com/Rozuwan/netbeans-tomcat-11-setup/blob/main/LICENSE)
+
+**Last updated:** December 19, 2026
