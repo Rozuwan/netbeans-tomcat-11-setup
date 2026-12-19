@@ -1,0 +1,14 @@
+title: "NetBeans + Tomcat 11 Setup on Windows — Java Web App Guide"
+description: "Step-by-step guide to install JDK 17, Apache NetBeans 32, Apache Tomcat 11, and Maven on Windows, create a Maven Web Application (WAR), and run your first Jakarta EE 11 Servlet."
+url: "https://rozuwan.github.io"
+baseurl: "/netbeans-tomcat-11-setup"
+lang: en
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+kramdown:
+  parse_block_html: true
+exclude:
+  - README.md
+  - .github

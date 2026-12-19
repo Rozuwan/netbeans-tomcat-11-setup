@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "NetBeans + Tomcat 11 Setup on Windows",
+        "description": "Install JDK 17, Apache NetBeans 32, Apache Tomcat 11, and Maven on Windows, then create and run a Jakarta EE 11 Servlet in a Maven Web Application.",
+        "totalTime": "PT30M",
+        "tool": [
+          { "@type": "HowToTool", "name": "Java JDK 17" },
+          { "@type": "HowToTool", "name": "Apache NetBeans 32" },
+          { "@type": "HowToTool", "name": "Apache Tomcat 11" },
+          { "@type": "HowToTool", "name": "Apache Maven 3.9" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Install Java JDK 17",
+            "text": "Download the JDK 17 Windows installer, set JAVA_HOME and Path, and verify with java -version and javac -version.",
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#1-installation"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Configure Apache Tomcat 11",
+            "text": "Extract Tomcat 11, start it with startup.bat, verify localhost:8080, and register the server in NetBeans under Services > Servers.",
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#2-configure-apache-tomcat-11"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Create a Maven Web Application in NetBeans",
+            "text": "Use File > New Project > Java with Maven > Web Application, name it MyWebApp, and select Apache Tomcat 11 as the server.",
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#3-create-a-maven-web-application-in-netbeans"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Create a Servlet in NetBeans",
+            "text": "Add a Servlet named HelloServlet in package com.mycompany.mywebapp using the Jakarta Servlet imports jakarta.servlet and jakarta.servlet.http.",
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#5-create-a-servlet-in-netbeans-jakarta-ee-11"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Run the Application",
+            "text": "Run Clean and Build to produce target/MyWebApp.war, then Run the project and open http://localhost:8080/MyWebApp/hello in a browser.",
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#6-run-the-application"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which JDK does Apache Tomcat 11 require?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tomcat 11 requires Java 17 or newer. This guide uses JDK 17."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do javax.servlet imports fail on Tomcat 11?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tomcat 11 implements Jakarta EE 11, which renamed the Servlet API packages to jakarta.servlet. Use import jakarta.servlet.*; and import jakarta.servlet.http.*; instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the default Servlet URL in NetBeans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NetBeans maps a new HelloServlet to /HelloServlet, giving http://localhost:8080/MyWebApp/HelloServlet. To use a custom path such as /hello, change urlPatterns to {\"/hello\"} in HelloServlet.java."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a Maven Web Application produce a WAR file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The NetBeans Web Application template adds <packaging>war</packaging> to pom.xml. Running Clean and Build produces target/MyWebApp.war, which can be deployed to Tomcat's webapps folder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Port 8080 is already in use — what should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stop the other Tomcat instance by running shutdown.bat in its bin directory, or change Tomcat's connector port in conf/server.xml."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use Tomcat 9 or Tomcat 10 with this guide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This guide targets Tomcat 11 and Jakarta EE 11. Tomcat 9 uses the older javax.servlet namespace, and Tomcat 10 uses jakarta.servlet with an earlier Jakarta EE version, so generated code may differ."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main class="markdown-body">
+    {{ content }}
+  </main>
+</body>
+</html>

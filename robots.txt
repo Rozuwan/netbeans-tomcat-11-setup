@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rozuwan.github.io/netbeans-tomcat-11-setup/sitemap.xml

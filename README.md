@@ -1,4 +1,4 @@
-# Java Web Development Setup — NetBeans + Tomcat 11
+# NetBeans + Tomcat 11 Setup on Windows — Java Web App Guide
 
 <p align="center">
   <img alt="Java 17" src="https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white">
@@ -9,19 +9,32 @@
   <img alt="Packaging WAR" src="https://img.shields.io/badge/Packaging-WAR-2E7D32?style=for-the-badge">
 </p>
 
-A step-by-step guide to setting up a Java Web Development environment on Windows using JDK 17, Apache NetBeans, Maven, and Apache Tomcat 11.
+A step-by-step guide for first-time users on Windows: install JDK 17, Apache NetBeans 32, and Apache Tomcat 11, create a Maven Web Application that packages as a WAR, add your first Jakarta EE 11 Servlet, and run it on `http://localhost:8080`.
+
+**Last updated:** December 19, 2026
 
 ## Contents
 
+- [What You'll Build](#what-youll-build)
 - [Development Environment](#development-environment)
 - [1. Installation](#1-installation)
-- [2. Configure Tomcat](#2-configure-tomcat)
-- [3. Create a Java Web Application](#3-create-a-java-web-application)
+- [2. Configure Apache Tomcat 11](#2-configure-apache-tomcat-11)
+- [3. Create a Maven Web Application in NetBeans](#3-create-a-maven-web-application-in-netbeans)
 - [4. Understand the Project Structure](#4-understand-the-project-structure)
-- [5. Create Your First Servlet](#5-create-your-first-servlet)
+- [5. Create a Servlet in NetBeans (Jakarta EE 11)](#5-create-a-servlet-in-netbeans-jakarta-ee-11)
 - [6. Run the Application](#6-run-the-application)
 - [7. Troubleshooting](#7-troubleshooting)
-- [8. Screenshots](#8-screenshots)
+- [8. FAQ](#8-faq)
+- [9. Screenshots](#9-screenshots)
+
+## What You'll Build
+
+- A Maven Web Application named `MyWebApp` with WAR packaging
+- A `HelloServlet` using the Jakarta Servlet API (`jakarta.servlet`)
+- A working local URL: `http://localhost:8080/MyWebApp/hello`
+- A deployable WAR file at `target/MyWebApp.war`
+
+**Who this is for:** students and beginners setting up Java web development with NetBeans and Tomcat on Windows for the first time.
 
 ---
 
@@ -155,7 +168,7 @@ Your exact patch version may differ.
 
 ---
 
-## 2. Configure Tomcat
+## 2. Configure Apache Tomcat 11
 
 ### 2.1 Start Tomcat Manually
 
@@ -180,7 +193,7 @@ You should see the Apache Tomcat welcome page.
 <details open>
 <summary><strong>Preview</strong></summary>
 
-![Tomcat welcome page](screenshots/tomcat_port8080.png)
+![Tomcat welcome page on localhost:8080](screenshots/tomcat_port8080.png)
 
 </details>
 
@@ -210,13 +223,13 @@ C:\tomcat\apache-tomcat-11.0.30
 <details open>
 <summary><strong>Preview</strong></summary>
 
-![Tomcat server configuration](screenshots/config-tomcat.png)
+![Tomcat server configuration in NetBeans](screenshots/config-tomcat.png)
 
 </details>
 
 ---
 
-## 3. Create a Java Web Application
+## 3. Create a Maven Web Application in NetBeans
 
 1. Open NetBeans.
 2. Select **File → New Project**.
@@ -228,7 +241,7 @@ C:\tomcat\apache-tomcat-11.0.30
 <details open>
 <summary><strong>Preview</strong></summary>
 
-![New project wizard](screenshots/createapp.png)
+![New project wizard in NetBeans](screenshots/createapp.png)
 
 </details>
 
@@ -244,7 +257,7 @@ C:\tomcat\apache-tomcat-11.0.30
 <details open>
 <summary><strong>Preview</strong></summary>
 
-![Project configuration](screenshots/createapp1.png)
+![Maven web application project configuration](screenshots/createapp1.png)
 
 </details>
 
@@ -255,9 +268,11 @@ C:\tomcat\apache-tomcat-11.0.30
 <details open>
 <summary><strong>Preview</strong></summary>
 
-![Server selection](screenshots/createapp2.png)
+![Server selection for the Maven web application](screenshots/createapp2.png)
 
 </details>
+
+> **Packaging:** The Maven **Web Application** project type generates a WAR project. NetBeans adds `<packaging>war</packaging>` to `pom.xml` automatically, and **Clean and Build** produces `target/MyWebApp.war` for deployment to Tomcat.
 
 ---
 
@@ -289,7 +304,7 @@ MyWebApp/
 
 ---
 
-## 5. Create Your First Servlet
+## 5. Create a Servlet in NetBeans (Jakarta EE 11)
 
 1. Right-click **Source Packages**.
 2. Select **New → Servlet**.
@@ -301,8 +316,8 @@ MyWebApp/
 <details open>
 <summary><strong>Preview</strong></summary>
 
-![Servlet creation](screenshots/servelet.png)
-![Servlet configuration](screenshots/servelet1.png)
+![Creating a new Servlet in NetBeans](screenshots/servelet.png)
+![Servlet name and URL pattern configuration](screenshots/servelet1.png)
 
 </details>
 
@@ -344,7 +359,7 @@ The older `javax.servlet` namespace is used by Tomcat 9 and earlier Servlet-base
 <details open>
 <summary><strong>Preview</strong></summary>
 
-![Application preview](screenshots/preview.png)
+![MyWebApp running on localhost:8080](screenshots/preview.png)
 
 </details>
 
@@ -386,7 +401,7 @@ Servlet HelloServlet at /MyWebApp
 <details open>
 <summary><strong>Preview</strong></summary>
 
-![Servlet preview](screenshots/preview2.png)
+![HelloServlet output in the browser](screenshots/preview2.png)
 
 </details>
 
@@ -414,5 +429,38 @@ Check the latest log files when deployment fails.
 
 ---
 
+## 8. FAQ
+
+### Which JDK does Apache Tomcat 11 require?
+
+Tomcat 11 requires Java 17 or newer. This guide uses JDK 17.
+
+### Why do `javax.servlet` imports fail on Tomcat 11?
+
+Tomcat 11 implements Jakarta EE 11, which renamed the Servlet API packages to `jakarta.servlet`. Use `import jakarta.servlet.*;` and `import jakarta.servlet.http.*;` instead.
+
+### What is the default Servlet URL in NetBeans?
+
+NetBeans maps a new `HelloServlet` to `/HelloServlet`, giving `http://localhost:8080/MyWebApp/HelloServlet`. To use a custom path such as `/hello`, change `urlPatterns` to `{"/hello"}` in `HelloServlet.java`.
+
+### Does a Maven Web Application produce a WAR file?
+
+Yes. The NetBeans **Web Application** template adds `<packaging>war</packaging>` to `pom.xml`. Running **Clean and Build** produces `target/MyWebApp.war`, which can be deployed to Tomcat's `webapps` folder.
+
+### Port 8080 is already in use — what should I do?
+
+Stop the other Tomcat instance (run `shutdown.bat` in its `bin` directory) or change Tomcat's connector port in `conf/server.xml`.
+
+### Can I use Tomcat 9 or Tomcat 10 with this guide?
+
+This guide targets Tomcat 11 and Jakarta EE 11. Tomcat 9 uses the older `javax.servlet` namespace, and Tomcat 10 uses `jakarta.servlet` with an earlier Jakarta EE version, so generated code may differ.
+
+---
+
+## 9. Screenshots
+
+All screenshots documenting the installation and configuration process are stored in the [`screenshots`](screenshots/) directory.
+
+---
 
 **Purpose:** A reusable setup guide for Java Web Development using Servlets, JSP, Maven, and Apache Tomcat.
