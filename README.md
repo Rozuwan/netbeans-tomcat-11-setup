@@ -17,15 +17,15 @@ A step-by-step guide for first-time users on Windows: install JDK 17, Apache Net
 
 - [What You'll Build](#what-youll-build)
 - [Development Environment](#development-environment)
-- [1. Installation](#1-installation)
-- [2. Configure Apache Tomcat 11](#2-configure-apache-tomcat-11)
-- [3. Create a Maven Web Application in NetBeans](#3-create-a-maven-web-application-in-netbeans)
-- [4. Understand the Project Structure](#4-understand-the-project-structure)
-- [5. Create a Servlet in NetBeans (Jakarta EE 11)](#5-create-a-servlet-in-netbeans-jakarta-ee-11)
-- [6. Run the Application](#6-run-the-application)
-- [7. Troubleshooting](#7-troubleshooting)
-- [8. FAQ](#8-faq)
-- [9. Screenshots](#9-screenshots)
+- [Installation](#installation)
+- [Configure Apache Tomcat 11](#configure-apache-tomcat-11)
+- [Create a Maven Web Application in NetBeans](#create-a-maven-web-application-in-netbeans)
+- [Understand the Project Structure](#understand-the-project-structure)
+- [Create a Servlet in NetBeans (Jakarta EE 11)](#create-a-servlet-in-netbeans-jakarta-ee-11)
+- [Run the Application](#run-the-application)
+- [Troubleshooting](#troubleshooting)
+- [FAQ](#faq)
+- [Screenshots](#screenshots)
 
 ## What You'll Build
 
@@ -52,7 +52,7 @@ A step-by-step guide for first-time users on Windows: install JDK 17, Apache Net
 
 ---
 
-## 1. Installation
+## Installation
 
 <details>
 <summary><strong>1.1 Install Java JDK 17</strong></summary>
@@ -168,7 +168,7 @@ Your exact patch version may differ.
 
 ---
 
-## 2. Configure Apache Tomcat 11
+## Configure Apache Tomcat 11
 
 ### 2.1 Start Tomcat Manually
 
@@ -229,7 +229,7 @@ C:\tomcat\apache-tomcat-11.0.30
 
 ---
 
-## 3. Create a Maven Web Application in NetBeans
+## Create a Maven Web Application in NetBeans
 
 1. Open NetBeans.
 2. Select **File → New Project**.
@@ -276,7 +276,7 @@ C:\tomcat\apache-tomcat-11.0.30
 
 ---
 
-## 4. Understand the Project Structure
+## Understand the Project Structure
 
 ```text
 MyWebApp/
@@ -304,13 +304,13 @@ MyWebApp/
 
 ---
 
-## 5. Create a Servlet in NetBeans (Jakarta EE 11)
+## Create a Servlet in NetBeans (Jakarta EE 11)
 
 1. Right-click **Source Packages**.
 2. Select **New → Servlet**.
 3. Enter the class name: `HelloServlet`.
 4. Set the package to `com.mycompany.mywebapp`.
-5. Leave the URL pattern as the default `/HelloServlet`. You can switch it to `/hello` later in [Section 6](#6-run-the-application).
+5. Leave the URL pattern as the default `/HelloServlet`. You can switch it to `/hello` later in [Section 6](#run-the-application).
 6. Click Finish.
 
 <details open>
@@ -343,7 +343,7 @@ The older `javax.servlet` namespace is used by Tomcat 9 and earlier Servlet-base
 
 ---
 
-## 6. Run the Application
+## Run the Application
 
 1. Right-click your project.
 2. Select **Clean and Build**.
@@ -407,7 +407,7 @@ Servlet HelloServlet at /MyWebApp
 
 ---
 
-## 7. Troubleshooting
+## Troubleshooting
 
 | Problem | Possible Solution |
 |---|---|
@@ -429,7 +429,7 @@ Check the latest log files when deployment fails.
 
 ---
 
-## 8. FAQ
+## FAQ
 
 ### Which JDK does Apache Tomcat 11 require?
 
@@ -457,7 +457,7 @@ This guide targets Tomcat 11 and Jakarta EE 11. Tomcat 9 uses the older `javax.s
 
 ---
 
-## 9. Screenshots
+## Screenshots
 
 All screenshots documenting the installation and configuration process are stored in the [`screenshots`](screenshots/) directory.
 

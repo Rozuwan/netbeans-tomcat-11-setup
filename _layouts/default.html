@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% seo %}
+  {% seo title=false %}
+  <title>{{ site.title | escape }}</title>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script type="application/ld+json">
   {
@@ -25,31 +26,31 @@
             "@type": "HowToStep",
             "name": "Install Java JDK 17",
             "text": "Download the JDK 17 Windows installer, set JAVA_HOME and Path, and verify with java -version and javac -version.",
-            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#1-installation"
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#installation"
           },
           {
             "@type": "HowToStep",
             "name": "Configure Apache Tomcat 11",
             "text": "Extract Tomcat 11, start it with startup.bat, verify localhost:8080, and register the server in NetBeans under Services > Servers.",
-            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#2-configure-apache-tomcat-11"
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#configure-apache-tomcat-11"
           },
           {
             "@type": "HowToStep",
             "name": "Create a Maven Web Application in NetBeans",
             "text": "Use File > New Project > Java with Maven > Web Application, name it MyWebApp, and select Apache Tomcat 11 as the server.",
-            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#3-create-a-maven-web-application-in-netbeans"
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#create-a-maven-web-application-in-netbeans"
           },
           {
             "@type": "HowToStep",
             "name": "Create a Servlet in NetBeans",
             "text": "Add a Servlet named HelloServlet in package com.mycompany.mywebapp using the Jakarta Servlet imports jakarta.servlet and jakarta.servlet.http.",
-            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#5-create-a-servlet-in-netbeans-jakarta-ee-11"
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#create-a-servlet-in-netbeans-jakarta-ee-11"
           },
           {
             "@type": "HowToStep",
             "name": "Run the Application",
             "text": "Run Clean and Build to produce target/MyWebApp.war, then Run the project and open http://localhost:8080/MyWebApp/hello in a browser.",
-            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#6-run-the-application"
+            "url": "https://rozuwan.github.io/netbeans-tomcat-11-setup/#run-the-application"
           }
         ]
       },
