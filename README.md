@@ -459,7 +459,7 @@ This guide targets Tomcat 11 and Jakarta EE 11. Tomcat 9 uses the older `javax.s
 
 ## Screenshots
 
-All screenshots documenting the installation and configuration process are stored in the [`screenshots`](screenshots/) directory.
+All screenshots documenting the installation and configuration process are stored in the [`screenshots` directory](https://github.com/Rozuwan/netbeans-tomcat-11-setup/tree/main/screenshots).
 
 ---
 
